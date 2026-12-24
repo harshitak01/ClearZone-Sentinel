@@ -1,0 +1,15 @@
+{
+  "id":"/workspace.html",
+  "name":"ClearZone Sentinel",
+  "short_name":"ClearZone",
+  "description":"Survey-based road-risk awareness with location alerts.",
+  "start_url":"/workspace.html#survey",
+  "scope":"/",
+  "display":"standalone",
+  "background_color":"#f6f8f5",
+  "theme_color":"#123f35",
+  "icons":[
+    {"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
