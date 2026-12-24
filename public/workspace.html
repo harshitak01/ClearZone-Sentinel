@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#075e4b" />
+    <meta
+      name="description"
+      content="ClearZone Sentinel: survey-based road-risk awareness and location alerts for Sector 45, Chandigarh."
+    />
+    <title>ClearZone Sentinel — Know the road ahead</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/vendor/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/map.css" />
+  </head>
+  <body data-page="survey">
+    <header class="app-header">
+      <a class="brand" href="#survey" aria-label="ClearZone Sentinel home">
+        <svg viewBox="0 0 44 48" aria-hidden="true">
+          <path fill="#068263" d="M22 1 42 8v12Q42 36 22 47 2 36 2 20V8Z" />
+          <path fill="#075747" d="M22 1v46Q2 36 2 20V8Z" />
+          <path fill="white" d="M20 10h1L15 38 8 31Zm3 0h1l12 21-7 7Z" />
+          <path stroke="#fff" d="M22 13v3m0 3v4m0 4v6" stroke-width="1.8" />
+        </svg>
+        <span>ClearZone<small>SENTINEL</small></span></a
+      >
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#survey"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+            />
+            <path d="M15 5.764v15" />
+            <path d="M9 3.236v15" /></svg
+          >Live map</a
+        ><a href="#records"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+            <path d="M3 12a9 3 0 0 0 18 0" /></svg
+          >Survey records</a
+        ><a href="#reports"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <circle cx="9" cy="7" r="4" /></svg
+          >Community</a
+        ><a href="#method"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" /></svg
+          >About</a
+        >
+      </nav>
+      <div class="header-actions">
+        <a class="report-link" href="#report"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" /></svg
+          >Report hazard</a
+        >
+        <button class="icon-button" id="settings-open" aria-label="Settings" title="Settings">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+            />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <details class="app-menu">
+          <summary aria-label="More options">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+          </summary>
+          <nav aria-label="More options">
+            <a href="#survey"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"
+                />
+                <path d="M15 5.764v15" />
+                <path d="M9 3.236v15" /></svg
+              >Live map</a
+            ><a href="#records"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" /></svg
+              >Survey records</a
+            ><a href="#reports"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <circle cx="9" cy="7" r="4" /></svg
+              >Community reports</a
+            >
+            <a href="#drive"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                <path
+                  d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                /></svg
+              >Community alerts</a
+            ><a href="#official"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+                />
+                <path d="m9 12 2 2 4-4" /></svg
+              >Official workspace</a
+            ><a href="#method"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" /></svg
+              >About & methodology</a
+            >
+            <button id="install-open">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 15V3" />
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="m7 10 5 5 5-5" /></svg
+              >Install on phone
+            </button>
+            <button id="menu-account" hidden>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="8" r="5" />
+                <path d="M20 21a8 8 0 0 0-16 0" /></svg
+              ><span></span>
+            </button>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main>
+      <section id="survey" class="page home">
+        <p id="survey-loading" role="status">Loading surveyed roads…</p>
+        <div id="survey-content" hidden>
+          <div class="map-stage">
+            <div id="surveymap" aria-label="Sector 45 surveyed road map"></div>
+            <div class="road-search">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" /></svg
+              ><input
+                id="road-query"
+                autocomplete="off"
+                type="search"
+                placeholder="Search roads or OSM ID"
+                aria-label="Search the map"
+                aria-controls="matches"
+              />
+              <kbd>/</kbd>
+              <div id="matches" hidden></div>
+            </div>
+            <aside class="drive-dock">
+              <div class="scene">
+                <h1>Sector 45</h1>
+                <div>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                    />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Chandigarh, India
+                </div>
+              </div>
+              <div class="drive-panel">
+                <div class="dock-top">
+                  <h2 id="drive-title">Drive mode</h2>
+                  <span id="drive-state">GPS off</span>
+                </div>
+                <div id="guidance-warning" class="drive-warning" role="alert" hidden></div>
+                <p id="guidance-status" role="status">
+                  Get alerts as you approach roads with higher survey scores.
+                </p>
+                <div class="drive-options">
+                  <label class="voice-switch"
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+                      />
+                      <path d="M16 9a5 5 0 0 1 0 6" />
+                      <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg
+                    >Voice alerts<input type="checkbox" id="guidance-voice" checked /><span
+                      class="switch-track"
+                    ></span
+                  ></label>
+                  <label class="radius"
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
+                      <path d="M4 6h.01" />
+                      <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" />
+                      <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" />
+                      <path d="M12 18h.01" />
+                      <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" />
+                      <circle cx="12" cy="12" r="2" />
+                      <path d="m13.41 10.59 5.66-5.66" /></svg
+                    >Alert radius<select id="quick-radius" aria-label="Alert radius">
+                      <option value="50">50 m</option>
+                      <option value="100" selected>100 m</option>
+                      <option value="200">200 m</option>
+                    </select></label
+                  >
+                </div>
+                <button class="button start-drive" id="guidance-start">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"
+                    /></svg
+                  >Start drive
+                </button>
+                <button class="button stop-drive" id="guidance-stop" hidden>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="18" height="18" x="3" y="3" rx="2" /></svg
+                  >Stop drive
+                </button>
+                <button id="home-demo" class="text-button">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
+                    />
+                    <circle cx="12" cy="12" r="10" /></svg
+                  >Try demo
+                </button>
+                <span id="drive-availability" hidden>Keep this screen open during drives</span>
+              </div>
+            </aside>
+            <div class="map-tools">
+              <button id="layers-toggle" aria-expanded="false" aria-controls="layer-panel">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                  />
+                  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                  <path
+                    d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                  /></svg
+                ><span>Map layers</span
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="layer-panel" hidden>
+                <label
+                  >Show on map<select id="quick-layer">
+                    <option value="roads">Road lines</option>
+                    <option value="both">Road lines & points</option>
+                    <option value="points">Survey points</option>
+                  </select></label
+                >
+                <label>Survey dataset<select id="quick-dataset"></select></label
+                ><label class="check"
+                  ><input type="checkbox" id="show-scores" checked />Show score labels</label
+                >
+              </div>
+              <div class="zoom-pair">
+                <button id="zoom-more" class="map-tool" title="Zoom in" aria-label="Zoom in">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg></button
+                ><button id="zoom-less" class="map-tool" title="Zoom out" aria-label="Zoom out">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                  </svg>
+                </button>
+              </div>
+              <button
+                id="survey-fit"
+                class="map-tool"
+                title="Fit surveyed roads"
+                aria-label="Fit surveyed roads"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                </svg></button
+              ><button
+                id="locate-user"
+                class="map-tool"
+                title="Find my location"
+                aria-label="Find my location"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="2" x2="5" y1="12" y2="12" />
+                  <line x1="19" x2="22" y1="12" y2="12" />
+                  <line x1="12" x2="12" y1="2" y2="5" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                  <circle cx="12" cy="12" r="7" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="map-legend" id="survey-legend">
+              <div class="legend-title">
+                Road score <span>(RESRI)</span
+                ><a href="#method" title="How scores work" aria-label="How scores work"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4" />
+                    <path d="M12 8h.01" /></svg
+                ></a>
+              </div>
+              <div class="scale"></div>
+              <div class="scale-labels"><span>0 · Lower</span><span>4.2 · Higher</span></div>
+              <div class="unscored" hidden>Score unavailable</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="records" class="page" hidden>
+        <div class="section-heading">
+          <div class="eyebrow">SECTOR 45 · CHANDIGARH</div>
+          <h1>Survey records</h1>
+          <p>Search the source rows, compare scores and download your selection.</p>
+        </div>
+        <div class="source-summary">
+          <select id="records-dataset" aria-label="Survey dataset"></select>
+          <p id="survey-source"></p>
+          <a class="secondary" id="survey-original" download>Download source CSV</a>
+        </div>
+        <p id="survey-map-status" class="muted"></p>
+        <div class="toolbar">
+          <input
+            id="survey-search"
+            type="search"
+            aria-label="Search survey roads"
+            placeholder="Search roads or OSM reference"
+          /><select id="survey-type" aria-label="Road type"></select
+          ><select id="survey-presence" aria-label="Score availability">
+            <option value="">All records</option>
+            <option value="scored">With a score</option>
+            <option value="missing">Missing score</option></select
+          ><select id="survey-sort" aria-label="Sort records">
+            <option value="high">Highest score first</option>
+            <option value="low">Lowest score first</option>
+            <option value="source">Source order</option></select
+          ><button class="secondary" id="survey-reset">Reset</button>
+        </div>
+        <div class="stats" id="survey-stats"></div>
+        <article class="card survey-register">
+          <div class="cardhead">
+            <div>
+              <h2>Survey road register</h2>
+              <p id="survey-count" aria-live="polite"></p>
+            </div>
+            <button class="secondary" id="survey-export">Export filtered CSV</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Row</th>
+                  <th>Road / OSM reference</th>
+                  <th>Road type</th>
+                  <th>RESRI</th>
+                  <th>Latitude / longitude</th>
+                  <th>Record</th>
+                </tr>
+              </thead>
+              <tbody id="survey-rows"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button class="secondary" id="survey-prev">Previous</button
+            ><span id="survey-page" aria-live="polite"></span
+            ><button class="secondary" id="survey-next">Next</button>
+          </div>
+        </article>
+        <details class="analysis-panel">
+          <summary>Score distribution & highest recorded scores</summary>
+          <div class="grid">
+            <article class="card padded">
+              <h2>Score distribution</h2>
+              <p id="score-range"></p>
+              <div id="distribution"></div>
+            </article>
+            <article class="card padded">
+              <h2>Highest recorded scores</h2>
+              <div id="top-scores"></div>
+            </article>
+          </div>
+        </details>
+      </section>
+      <section id="reports" class="page" hidden>
+        <p id="notice" class="notice">Loading community reports…</p>
+        <h1>Community reports</h1>
+        <p>Follow hazards from the first observation through inspection and repair.</p>
+        <a class="secondary" href="#drive">View community alerts →</a>
+        <div class="toolbar">
+          <input id="search" placeholder="Search location or hazard" aria-label="Search" /><select
+            id="filter"
+            aria-label="Status"
+          >
+            <option value="">All statuses</option>
+            <option>Reported</option>
+            <option>Verified</option>
+            <option>Repair assigned</option>
+            <option>Repaired</option></select
+          ><button id="refresh" class="secondary">Refresh</button
+          ><button id="export" class="secondary">Export records</button>
+        </div>
+        <div id="register"></div>
+      </section>
+      <section id="report" class="page" hidden>
+        <div class="eyebrow">COMMUNITY OBSERVATIONS</div>
+        <h1>Report a road problem</h1>
+        <p>
+          Reports are shared with the community. Approved reviewers assess each hazard and publish its
+          score.
+        </p>
+        <div id="report-account" class="accountbar"></div>
+        <form id="form" class="card form">
+          <div class="fields">
+            <label>Road / location<input name="road" required maxlength="100" /></label
+            ><label
+              >Hazard<select name="type">
+                <option>Pothole / pavement distress</option>
+                <option>Poor lighting</option>
+                <option>Roadside obstruction</option>
+                <option>Damaged cover / road edge</option>
+                <option>Multiple hazards</option>
+              </select></label
+            ><label
+              >Latitude<input name="lat" type="number" min="-90" max="90" step="any" required /></label
+            ><label
+              >Longitude<input name="lng" type="number" min="-180" max="180" step="any" required
+            /></label>
+          </div>
+          <div class="location-actions">
+            <button id="locate" type="button" class="secondary">Use current location</button
+            ><button type="button" class="secondary" id="pick-location">Choose on map</button>
+          </div>
+          <p id="formgps"></p>
+          <label>Observation<textarea name="notes" required maxlength="1500"></textarea></label
+          ><label
+            >Photo (JPG, PNG, WebP; up to 1 MB)<input
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp" /></label
+          ><button class="button" type="submit">Submit for verification</button>
+          <p id="formmsg" role="status"></p>
+        </form>
+      </section>
+      <section id="official" class="page" hidden>
+        <div class="accountbar">
+          <span id="account">Checking account…</span
+          ><a
+            id="signin"
+            class="secondary"
+            target="_top"
+            href="/signin-with-chatgpt?return_to=%2Fworkspace.html%23official"
+            >Sign in</a
+          >
+        </div>
+        <div class="eyebrow">VERIFY · ASSIGN · REASSESS</div>
+        <h1>Official workspace</h1>
+        <div id="access"></div>
+        <div id="officerqueue"></div>
+        <div id="admin"></div>
+      </section>
+      <section id="drive" class="page" hidden>
+        <div class="heading">
+          <div class="eyebrow">COMMUNITY REPORTS</div>
+          <h1>Community alerts</h1>
+          <p>
+            View assessed road locations and receive nearby high-risk warnings while this app is open.
+          </p>
+        </div>
+        <div class="toolbar">
+          <button id="start" class="button">▶ Start GPS alerts</button
+          ><button id="stop" class="secondary" disabled>Stop alerts</button
+          ><label
+            >Alert radius
+            <select id="radius">
+              <option value="200">200 m</option>
+              <option value="500">500 m</option>
+            </select></label
+          ><label class="check"><input type="checkbox" id="voice" checked />Voice warning</label
+          ><button id="demo" class="secondary">Try a sample warning</button>
+        </div>
+        <div id="gpsstatus" role="status">
+          GPS is off. Start while stationary. GPS distances are calculated on this device.
+        </div>
+        <div id="warning" class="warning" role="alert" hidden></div>
+        <div class="card">
+          <div class="cardhead">
+            <div>
+              <h2>Road risk map</h2>
+              <p>Each marker represents one report. A question mark means it is awaiting review.</p>
+            </div>
+            <span id="sync" class="badge">Shared records</span>
+          </div>
+          <div id="riskmap"></div>
+          <div class="mapfooter">
+            <span style="color: #bb403a">● High ≥4</span> &nbsp;
+            <span style="color: #b27d23">● Moderate 2.5–&lt;4</span> &nbsp;
+            <span style="color: #287d63">● Lower &lt;2.5</span> &nbsp; ○ Unverified / unscored<br />Provisional
+            bands, not validated crash probabilities. Unmapped roads have unknown risk.
+          </div>
+        </div>
+        <p>
+          Alerts use straight-line proximity, not your route or lane. Nearby roads may trigger them. GPS
+          and audio depend on device permission; background and locked-screen warnings are not supported.
+        </p>
+        <div id="nearby"></div>
+      </section>
+      <section id="method" class="page" hidden>
+        <div class="section-heading">
+          <div class="eyebrow">ABOUT CLEARZONE SENTINEL</div>
+          <h1>How the road map works</h1>
+          <p>
+            ClearZone Sentinel helps road users notice surveyed roadside concerns around Sector
+            45–Burail, Chandigarh.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card padded">
+            <h2>What the scores represent</h2>
+            <p>
+              RESRI is your survey’s overall roadside screening score. Factors include dark spots, fixed
+              objects and insufficient clear zone. It is not an accident forecast and does not identify a
+              specific pothole at every location.
+            </p>
+            <p>
+              A lower score does not establish that a road is safe. Conditions may have changed since the
+              survey.
+            </p>
+          </article>
+          <article class="card padded">
+            <h2>Web and Android</h2>
+            <p>
+              The web app offers voice warnings while the page is visible. Installation adds a
+              home-screen shortcut; it does not enable closed-app GPS tracking.
+            </p>
+            <p>
+              The Android source includes a location foreground service, ongoing notification and spoken
+              alerts during an explicitly started drive. It has not yet been compiled or tested on a
+              device.
+            </p>
+            <a class="secondary" href="/downloads/clearzone-android-source.zip" download
+              >Download Android source</a
+            >
+          </article>
+        </div>
+        <article class="card padded">
+          <h2>Reading the survey</h2>
+          <p>
+            Both CSVs remain separate. Each road is matched to its exact OpenStreetMap way ID. All 255
+            distinct road IDs have matching line geometry. A road's colour uses the highest non-missing
+            RESRI score among its selected source rows. Grey dashed roads have no score. This road-level
+            summary does not mean a hazard occupies the entire road.
+          </p>
+          <p>
+            Road shapes come from OpenStreetMap, retrieved on 6 December 2026, rather than from line
+            geometry in your CSVs. Feature coordinates remain available as optional survey points. Road
+            shapes may differ from the map version used during your survey. The map does not claim an
+            official sector boundary.
+          </p>
+          <p>
+            RESRI covers overall roadside factors, including dark spots, fixed objects and insufficient
+            clear zone, as described by the survey author. The files do not contain individual factor
+            ratings, exact defect locations, survey dates, repair status or validated risk categories.
+            The app therefore shows a continuous score scale instead of inventing low, medium and high
+            bands.
+          </p>
+          <p>
+            GPS guidance uses all scored road shapes in the selected dataset. Display filters reset and
+            remain locked while guidance runs. Distance is measured to the nearest point on each road
+            line; this is not route, lane or direction matching. Choose a personal warning threshold and
+            radius before starting. A warning means a nearby road's survey score meets that setting, not
+            that an accident is predicted.
+          </p>
+          <p>
+            Warnings pause when GPS accuracy is worse than 50 m or the fix is older than 15 seconds.
+            Guidance stops when this page is hidden or you leave the survey map. The web app needs to
+            remain visible. Screen wake lock is requested during a drive when supported. Locked-screen
+            and background guidance require the separate native Android implementation. Survey scores are
+            a snapshot and do not establish present road condition. A low or missing score does not
+            establish safety.
+          </p>
+          <p>
+            Imported scores are kept separate from the seven-factor community assessment workflow. Source
+            records, missing values and exact CSV attributes remain available in the register and
+            downloads.
+          </p>
+        </article>
+        <div class="grid">
+          <article class="card padded">
+            <h2>Community assessment method</h2>
+            <div id="weights"></div>
+            <p>
+              This separate seven-factor workflow is used for official verification of community reports.
+              Imported RESRI scores are not recalculated with these weights.
+            </p>
+          </article>
+          <article class="card padded">
+            <h2>Privacy and control</h2>
+            <p>
+              Driving location is processed on your device. You choose when guidance starts and stops.
+              Community reports are submitted only when you choose to submit them.
+            </p>
+            <p>
+              Street map © OpenStreetMap contributors under ODbL. The Sector 45 map uses local street
+              data. Viewing areas beyond the local map requests tiles from OpenStreetMap. Account access
+              for the hosted version is managed by the hosting provider.
+            </p>
+            <h2>Evaluate without travelling</h2>
+            <p>
+              Use “Try demo” on the map to hear a labelled sample warning at a real surveyed road. It
+              does not use your location.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <dialog id="settings-dialog" aria-label="Drive settings" class="settings-dialog">
+      <div class="dialog-heading">
+        <div>
+          <div class="eyebrow">CLEARZONE SENTINEL</div>
+          <h2>Drive settings</h2>
+        </div>
+        <button class="close" data-close="settings-dialog" aria-label="Close settings">×</button>
+      </div>
+      <p id="setup-help" class="setup-help" hidden>
+        Choose a score from 0.05 to 4.20. A lower setting triggers alerts on more roads. Start while
+        stationary.
+      </p>
+      <label
+        >Warning score (RESRI ≥)<input
+          inputmode="decimal"
+          id="guidance-threshold"
+          type="number"
+          min="0.05"
+          max="4.2"
+          step="0.05"
+          placeholder="0.05 to 4.20"
+      /></label>
+      <p class="field-help">Alerts trigger at or above this score.</p>
+      <label
+        >Nearby road radius<select id="guidance-radius">
+          <option value="50">50 metres</option>
+          <option value="100" selected>100 metres</option>
+          <option value="200">200 metres</option>
+        </select></label
+      >
+      <div class="setting-toggles">
+        <label class="check"
+          ><input id="guidance-follow" type="checkbox" checked />Follow my location</label
+        ><label class="check"
+          ><input id="guidance-awake" type="checkbox" checked />Keep screen awake during a drive</label
+        >
+      </div>
+      <details class="map-preferences">
+        <summary>Survey and map settings</summary>
+        <label>Survey dataset<select id="survey-dataset"></select></label
+        ><label
+          >Map view<select id="survey-layer">
+            <option value="roads">Coloured road lines</option>
+            <option value="both">Road lines and survey points</option>
+            <option value="points">Survey points</option>
+          </select></label
+        >
+      </details>
+      <p class="field-help">Alerts use distance to the nearest road and can include adjacent roads.</p>
+      <button class="button" id="settings-save">Save settings</button
+      ><button class="secondary" id="guidance-demo">Preview a warning</button>
+      <p id="settings-message" role="status"></p>
+      <p class="field-help">Guidance stops when you lock the screen or leave the map.</p>
+    </dialog>
+    <dialog id="install-dialog" aria-label="Install ClearZone">
+      <div class="dialog-heading">
+        <h2>ClearZone on your phone</h2>
+        <button class="close" data-close="install-dialog" aria-label="Close installation instructions">
+          ×
+        </button>
+      </div>
+      <p>Add the web app to your home screen for a focused, full-screen map.</p>
+      <button id="install-action" class="button" hidden>Install ClearZone</button>
+      <p id="install-instructions">
+        On Android, open this site in your browser and choose “Install app” or “Add to Home screen” from
+        its menu. On iPhone, use Safari’s Share menu and “Add to Home Screen”. Availability depends on
+        your browser.
+      </p>
+      <p>
+        Keep the web app visible for location alerts. Home-screen installation does not enable background
+        driving protection.
+      </p>
+      <p>For native Android background alerts, an Android build and device test are still required.</p>
+    </dialog>
+    <dialog id="detail" aria-label="Community report">
+      <button id="close" class="close" aria-label="Close">×</button>
+      <div id="detailbody"></div>
+    </dialog>
+    <dialog id="survey-detail" aria-label="Survey details">
+      <button id="survey-close" class="close" aria-label="Close road details">×</button>
+      <div id="survey-detail-body"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="guidance-nearby" hidden></div>
+    <script src="/vendor/leaflet.js"></script>
+    <dialog id="location-dialog" aria-labelledby="pin-title">
+      <div class="dialog-heading">
+        <h2 id="pin-title">Hazard location</h2>
+        <button class="close" data-close="location-dialog" aria-label="Close map">×</button>
+      </div>
+      <p>Move the map until the pin is over the hazard. Tap a spot to centre it.</p>
+      <div class="picker">
+        <div id="pickmap" aria-label="Select report location"></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="#067657" stroke="#fff" stroke-width="1.5">
+          <path d="M21 10c0 6-9 13-9 13S3 16 3 10a9 9 0 1 1 18 0Z" />
+          <circle cx="12" cy="10" r="3" fill="white" />
+        </svg>
+      </div>
+      <p id="pin-coordinates"></p>
+      <button id="confirm-location" class="button">Use this location</button>
+    </dialog>
+    <dialog id="accounts" aria-label="Local sign-in">
+      <div class="dialog-heading">
+        <h2>Local sign-in</h2>
+        <button class="close" data-close="accounts" aria-label="Close">×</button>
+      </div>
+      <p>Choose a test account. Test reports and permissions are saved in the project folder.</p>
+      <button data-role="resident" class="secondary">
+        Road user <small>Submit observations</small>
+      </button>
+      <button data-role="officer" class="secondary">
+        Field officer <small>officer@local.test · Requires approval</small>
+      </button>
+      <button data-role="admin" class="secondary">
+        Administrator <small>Review reports and approve officials</small>
+      </button>
+    </dialog>
+    <script src="/streets.js"></script>
+    <script src="/app.js"></script>
+    <script src="/road-guidance.js"></script>
+    <script src="/drive-platform.js"></script>
+    <script src="/survey.js"></script>
+  </body>
+</html>
